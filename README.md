@@ -1,40 +1,26 @@
-
-
-\# TSR OCR V3
-
-
+# TSR OCR V3
 
 CPU-optimized Tamil and English Optical Character Recognition
 
 (OCR) engine developed for the Title Search Report (TSR) project.
 
+## Developer Information
 
+- Model Developer: Nithin V S
 
-\## Developer Information
+- Organization: VDart Academy
 
+- Role: AIML Intern
 
+- Intern ID: A2957
 
-\- Model Developer: Nithin V S
+- Version: 3.0.0
 
-\- Organization: VDart Academy
-
-\- Role: AIML Intern
-
-\- Intern ID: A2957
-
-\- Version: 3.0.0
-
-
-
-\## Overview
-
-
+## Overview
 
 TSR OCR V3 is an optimized version of TSR OCR V2,
 
 designed for efficient CPU-based document processing.
-
-
 
 The model uses fine-tuned PP-OCRv5 recognition weights
 
@@ -42,35 +28,27 @@ with ONNX Runtime for faster inference without requiring
 
 GPU acceleration or the PaddlePaddle runtime.
 
+## Key Features
 
+- Tamil and English text recognition
 
-\## Key Features
+- CPU-optimized ONNX inference
 
+- Text detection and recognition
 
+- Line-level confidence scores
 
-\- Tamil and English text recognition
+- Bounding box coordinates
 
-\- CPU-optimized ONNX inference
+- Reading-order reconstruction
 
-\- Text detection and recognition
+- FastAPI REST API
 
-\- Line-level confidence scores
+- API key authentication
 
-\- Bounding box coordinates
+- Docker deployment support
 
-\- Reading-order reconstruction
-
-\- FastAPI REST API
-
-\- API key authentication
-
-\- Docker deployment support
-
-
-
-\## Technical Architecture
-
-
+## Technical Architecture
 
 Input Image
 
@@ -110,11 +88,7 @@ CTC Decoding and Reading Order
 
 Structured JSON Response
 
-
-
-\## Technology Stack
-
-
+## Technology Stack
 
 | Component | Technology |
 
@@ -138,17 +112,11 @@ Structured JSON Response
 
 | Execution Provider | CPU |
 
-
-
-\## Performance Benchmark
-
-
+## Performance Benchmark
 
 Evaluation performed on 77 document pages
 
 using the same local CPU-based system.
-
-
 
 | Metric | V2 | V3 |
 
@@ -166,21 +134,15 @@ using the same local CPU-based system.
 
 | Average confidence | 77.61% | 77.56% |
 
+### Performance Improvements
 
+- Average latency reduction: 43.90%
 
-\### Performance Improvements
+- Inference speedup: 1.78x
 
+- Total processing time saved: 90.718 seconds
 
-
-\- Average latency reduction: 43.90%
-
-\- Inference speedup: 1.78x
-
-\- Total processing time saved: 90.718 seconds
-
-\- Successful page processing: 77/77
-
-
+- Successful page processing: 77/77
 
 Benchmark timings exclude PDF rendering and network
 
@@ -188,17 +150,11 @@ transfer. Results may vary depending on hardware,
 
 document complexity and system workload.
 
-
-
-\## Recognition Evaluation
-
-
+## Recognition Evaluation
 
 Both versions were evaluated using 100 text crops,
 
 of which 96 were manually verified and 4 were skipped.
-
-
 
 | Metric | V2 | V3 |
 
@@ -218,13 +174,9 @@ of which 96 were manually verified and 4 were skipped.
 
 | Numerical sequence accuracy | 100% | 100% |
 
-
-
 V2 and V3 produced identical recognition predictions
 
 across all 100 selected crops.
-
-
 
 These results represent a preliminary crop-level
 
@@ -234,31 +186,25 @@ Annotations were verified using pre-filled predictions,
 
 and training-data independence has not been established.
 
+## Optimization Techniques
 
+- Paddle-to-ONNX model conversion
 
-\## Optimization Techniques
+- CPU thread optimization
 
+- ONNX graph optimization
 
+- Recognition batch-size benchmarking
 
-\- Paddle-to-ONNX model conversion
+- Region-of-interest processing
 
-\- CPU thread optimization
+- Recognition buffer reuse
 
-\- ONNX graph optimization
+- In-place image normalization
 
-\- Recognition batch-size benchmarking
+- Vectorized CTC decoding
 
-\- Region-of-interest processing
-
-\- Recognition buffer reuse
-
-\- In-place image normalization
-
-\- Vectorized CTC decoding
-
-\- Input tensor name caching
-
-
+- Input tensor name caching
 
 INT8 quantization was evaluated experimentally.
 
@@ -266,17 +212,13 @@ FP32 was retained because it achieved better latency
 
 in the controlled benchmark on the target CPU.
 
+## Project Structure
 
-
-\## Project Structure
-
-
-
-&#x20;   TSR\_OCR\_v3/
+&#x20;   TSR_OCR_v3/
 
 &#x20;   |-- app.py
 
-&#x20;   |-- ocr\_engine.py
+&#x20;   |-- ocr_engine.py
 
 &#x20;   |-- requirements.txt
 
@@ -288,7 +230,7 @@ in the controlled benchmark on the target CPU.
 
 &#x20;   |-- README.md
 
-&#x20;   |-- onnx\_models/
+&#x20;   |-- onnx_models/
 
 &#x20;   |   |-- detection.onnx
 
@@ -298,93 +240,55 @@ in the controlled benchmark on the target CPU.
 
 &#x20;       |-- inference.yml
 
-
-
-\## Local Installation
-
-
+## Local Installation
 
 Create a Python 3.11 virtual environment:
-
-
 
 &#x20;   py -3.11 -m venv venv
 
 &#x20;   venv\\Scripts\\activate
 
-
-
 Install dependencies:
-
-
 
 &#x20;   python -m pip install -r requirements.txt
 
+## Standalone Inference
 
-
-\## Standalone Inference
-
-
-
-&#x20;   python -X utf8 ocr\_engine.py test.png
-
-
+&#x20;   python -X utf8 ocr_engine.py test.png
 
 Supply your own authorized test image.
 
-
-
-\## Environment Variables
-
-
+## Environment Variables
 
 | Variable | Default | Description |
 
 |---|---|---|
 
-| OCR\_THREADS | 2 | CPU inference threads |
+| OCR_THREADS | 2 | CPU inference threads |
 
-| OCR\_DET\_SIZE | 960 | Detection resize target |
+| OCR_DET_SIZE | 960 | Detection resize target |
 
-| OCR\_API\_KEY | None | Required API authentication key |
-
-
+| OCR_API_KEY | None | Required API authentication key |
 
 Configure a secure API key before deployment.
 
-
-
-\## Running the API
-
-
+## Running the API
 
 Windows CMD:
 
+&#x20;   set OCR_THREADS=2
 
+&#x20;   set OCR_DET_SIZE=960
 
-&#x20;   set OCR\_THREADS=2
-
-&#x20;   set OCR\_DET\_SIZE=960
-
-&#x20;   set OCR\_API\_KEY=YOUR\_SECURE\_API\_KEY
-
-
+&#x20;   set OCR_API_KEY=YOUR_SECURE_API_KEY
 
 &#x20;   python -m uvicorn app:app --host 127.0.0.1 --port 8001
 
-
-
 Swagger documentation:
-
-
 
 &#x20;   http://127.0.0.1:8001/docs
 
-
-
-\## API Endpoints
-
-
+## API Endpoints
 
 | Method | Endpoint | Description |
 
@@ -396,107 +300,73 @@ Swagger documentation:
 
 | GET | /docs | Swagger documentation |
 
+### OCR Request
 
+- Content type: multipart/form-data
 
-\### OCR Request
+- File parameter: file
 
+- Authentication header: x-api-key
 
+- Maximum file size: 20 MB
 
-\- Content type: multipart/form-data
-
-\- File parameter: file
-
-\- Authentication header: x-api-key
-
-\- Maximum file size: 20 MB
-
-\- Maximum image size: 25 million pixels
-
-
+- Maximum image size: 25 million pixels
 
 Example request:
 
-
-
 &#x20;   curl -X POST http://127.0.0.1:8001/ocr \\
 
-&#x20;     -H "x-api-key: YOUR\_SECURE\_API\_KEY" \\
+&#x20;     -H "x-api-key: YOUR_SECURE_API_KEY" \\
 
 &#x20;     -F "file=@test.png"
 
+### Response Fields
 
+- text: Extracted document text
 
-\### Response Fields
+- confidence: Average page confidence
 
+- lines: Individual text regions and confidence scores
 
+- elapsed_seconds: Server-side OCR processing time
 
-\- text: Extracted document text
+- model: OCR model identifier
 
-\- confidence: Average page confidence
+### Local API Benchmark
 
-\- lines: Individual text regions and confidence scores
+- HTTP response: 200 OK
 
-\- elapsed\_seconds: Server-side OCR processing time
+- Processing time: 1.408 seconds
 
-\- model: OCR model identifier
+- Detected text lines: 39
 
+- Average confidence: 86.97%
 
-
-\### Local API Benchmark
-
-
-
-\- HTTP response: 200 OK
-
-\- Processing time: 1.408 seconds
-
-\- Detected text lines: 39
-
-\- Average confidence: 86.97%
-
-
-
-\## Docker Deployment
-
-
+## Docker Deployment
 
 Build the Docker image:
 
-
-
 &#x20;   docker build -t tsr-ocr-v3 .
 
-
-
 Run the container:
-
-
 
 &#x20;   docker run -d --name tsr-ocr-v3 \\
 
 &#x20;     -p 8001:8001 \\
 
-&#x20;     -e OCR\_API\_KEY=YOUR\_SECURE\_API\_KEY \\
+&#x20;     -e OCR_API_KEY=YOUR_SECURE_API_KEY \\
 
 &#x20;     tsr-ocr-v3
-
-
 
 The Docker configuration is prepared but requires
 
 Linux container build and deployment verification.
 
-
-
-\## Integration with TSR
-
-
+## Integration with TSR
 
 V3 preserves the existing V2 endpoint paths,
 
 authentication header and request format.
-
-
 
 The model identifier has been updated to TSR OCR V3.
 
@@ -504,45 +374,31 @@ Existing backend compatibility must be verified before
 
 replacing the deployed V2 service.
 
-
-
 PDF rendering and document workflow orchestration
 
 are handled by the integrating application.
 
+## Limitations
 
+- Recognition quality depends on image quality.
 
-\## Limitations
+- Handwritten Tamil accuracy has not been validated.
 
+- Confidence scores are not equivalent to accuracy.
 
+- Full-page detection accuracy requires further evaluation.
 
-\- Recognition quality depends on image quality.
+- Cloud performance depends on allocated CPU resources.
 
-\- Handwritten Tamil accuracy has not been validated.
-
-\- Confidence scores are not equivalent to accuracy.
-
-\- Full-page detection accuracy requires further evaluation.
-
-\- Cloud performance depends on allocated CPU resources.
-
-
-
-\## Attribution
-
-
+## Attribution
 
 This project builds upon the PP-OCRv5 architecture
 
 developed by the PaddleOCR team.
 
-
-
 Original project:
 
 https://github.com/PaddlePaddle/PaddleOCR
-
-
 
 Fine-tuning, ONNX conversion, inference optimization,
 
@@ -550,29 +406,18 @@ benchmarking and API integration were performed by
 
 Nithin V S as part of the VDart Academy internship.
 
-
-
 Retain applicable upstream licenses and notices.
 
+## Release Status
 
+- Model optimization: Completed
 
-\## Release Status
+- Local inference testing: Completed
 
+- Local API testing: Completed
 
+- Docker configuration: Prepared
 
-\- Model optimization: Completed
-
-\- Local inference testing: Completed
-
-\- Local API testing: Completed
-
-\- Docker configuration: Prepared
-
-\- Cloud deployment verification: Pending
-
-
+- Cloud deployment verification: Pending
 
 For authorized internal use, subject to company policy.
-
-
-
