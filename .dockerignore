@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+venv/
+v3_env/
+.git/
+.env
+.env.*
+*.log
+*.zip
+*.png
+*.jpg
+*.jpeg
+*.pdf
+api_response.json
