@@ -10,9 +10,11 @@ CPU-optimized Tamil and English Optical Character Recognition
 
 - Organization: VDart Academy
 
-- Role: AIML Intern
+- Role: AI/ML Intern
 
 - Intern ID: A2957
+
+- Email: [nithinsakthivel2107@gmail.com](mailto:nithinsakthivel2107@gmail.com)
 
 - Version: 3.0.0
 
